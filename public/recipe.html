@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe — Recipe Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="/dashboard.html" class="brand">Recipe <span>Journal</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/dashboard.html" class="btn btn-ghost">&larr; All Recipes</a>
+        <a href="/recipe-form.html" class="btn btn-primary">+ New Recipe</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <div id="recipe-error" class="alert alert-error hidden" role="alert"></div>
+
+    <article id="recipe-detail" class="recipe-detail hidden">
+      <div class="recipe-detail-top">
+        <div class="recipe-detail-media">
+          <img id="recipe-image" src="" alt="" />
+        </div>
+        <div class="recipe-detail-info">
+          <div class="meta-badges">
+            <span id="recipe-category" class="badge badge-category"></span>
+            <span id="recipe-difficulty" class="badge"></span>
+          </div>
+          <h1 id="recipe-title"></h1>
+          <p id="recipe-description" class="recipe-desc"></p>
+
+          <dl class="time-stats">
+            <div>
+              <dt>Prep</dt>
+              <dd id="recipe-prep"></dd>
+            </div>
+            <div>
+              <dt>Cook</dt>
+              <dd id="recipe-cook"></dd>
+            </div>
+            <div>
+              <dt>Total</dt>
+              <dd id="recipe-total"></dd>
+            </div>
+          </dl>
+
+          <div class="detail-actions">
+            <button type="button" id="favorite-btn" class="btn btn-outline" aria-label="Toggle favorite">
+              &#9825; Favorite
+            </button>
+            <a id="edit-link" href="#" class="btn btn-primary">Edit</a>
+            <button type="button" id="delete-btn" class="btn btn-danger">Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-detail-body">
+        <section class="recipe-section">
+          <h2>Ingredients</h2>
+          <ul id="recipe-ingredients" class="ingredient-checklist"></ul>
+        </section>
+
+        <section class="recipe-section">
+          <h2>Instructions</h2>
+          <ol id="recipe-instructions" class="instruction-steps"></ol>
+        </section>
+      </div>
+
+      <section id="notes-section" class="journal-notes hidden">
+        <h2>Kitchen Journal Notes</h2>
+        <p id="recipe-notes"></p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Recipe Journal.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/recipe.js"></script>
+</body>
+</html>

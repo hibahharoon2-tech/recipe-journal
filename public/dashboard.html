@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Recipes — Recipe Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="/dashboard.html" class="brand">Recipe <span>Journal</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/recipe-form.html" class="btn btn-primary">+ New Recipe</a>
+        <button type="button" id="logout-btn" class="btn btn-ghost">Log out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <section class="dashboard-header">
+      <div>
+        <h1>Your Cookbook</h1>
+        <p id="welcome-text" class="subtitle">Loading your kitchen notes...</p>
+      </div>
+      <a href="/recipe-form.html" class="btn btn-primary">+ Add Recipe</a>
+    </section>
+
+    <!-- Stats summary cards powered by GET /api/recipes/stats -->
+    <section class="stats-grid" aria-label="Recipe statistics">
+      <article class="stat-card">
+        <span class="stat-label">Total Recipes</span>
+        <strong class="stat-value" id="stat-total">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Favorites</span>
+        <strong class="stat-value" id="stat-favorites">0</strong>
+      </article>
+      <article class="stat-card stat-card-wide">
+        <span class="stat-label">By Category</span>
+        <div class="category-pills" id="stat-categories">
+          <span class="muted">—</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Search, filter, sort, and favorites toggle -->
+    <section class="toolbar" aria-label="Filter and search recipes">
+      <div class="toolbar-search">
+        <label for="search-input" class="sr-only">Search by title or ingredient</label>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search by title or ingredient..."
+        />
+      </div>
+
+      <div class="toolbar-controls">
+        <label for="category-filter" class="sr-only">Filter by category</label>
+        <select id="category-filter">
+          <option value="All">All Categories</option>
+          <option value="Breakfast">Breakfast</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Dinner">Dinner</option>
+          <option value="Snacks">Snacks</option>
+          <option value="Dessert">Dessert</option>
+          <option value="Drinks">Drinks</option>
+        </select>
+
+        <label for="sort-select" class="sr-only">Sort recipes</label>
+        <select id="sort-select">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="quickest">Quickest first</option>
+        </select>
+
+        <label class="toggle-chip" for="favorites-toggle">
+          <input type="checkbox" id="favorites-toggle" />
+          <span>Favorites only</span>
+        </label>
+      </div>
+    </section>
+
+    <div id="dashboard-error" class="alert alert-error hidden" role="alert"></div>
+
+    <!-- Recipe grid populated dynamically by js/dashboard.js -->
+    <section id="recipes-grid" class="recipes-grid" aria-live="polite"></section>
+
+    <!-- Empty state -->
+    <section id="empty-state" class="empty-state hidden">
+      <h2>No recipes yet. Add your first one!</h2>
+      <p>Start building your personal cookbook by saving a favorite meal.</p>
+      <a href="/recipe-form.html" class="btn btn-primary">+ Add your first recipe</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Recipe Journal.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

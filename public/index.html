@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Journal — Your Personal Cookbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Semantic <header> and <nav> for accessibility and clear page structure -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="/" class="brand">Recipe <span>Journal</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/login.html" class="btn btn-ghost">Log in</a>
+        <a href="/register.html" class="btn btn-primary">Create account</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero section -->
+    <section class="hero container">
+      <div class="hero-content">
+        <p class="eyebrow">A warm, private kitchen notebook</p>
+        <h1>Keep every favorite recipe, note, and kitchen tweak in one place.</h1>
+        <p class="hero-subtitle">
+          Save family classics, search by the ingredients in your fridge, and jot down what made a dish turn out just right.
+        </p>
+        <div class="hero-actions">
+          <a href="/register.html" class="btn btn-primary btn-lg">Start your journal</a>
+          <a href="/login.html" class="btn btn-outline btn-lg">I already have an account</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img
+          src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=900"
+          alt="Warm home kitchen counter with fresh cooking ingredients and a wooden spoon"
+        />
+      </div>
+    </section>
+
+    <!-- Feature highlights -->
+    <section class="features container" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="section-title">Everything a home cook needs</h2>
+      <div class="features-grid">
+        <article class="feature-card">
+          <h3>Organized &amp; Searchable</h3>
+          <p>Filter by meal category, sort by cooking time, and search instantly by recipe title or ingredient name.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Personal Journal Notes</h3>
+          <p>Record small tweaks—less salt, extra garlic, a different oven temp—so every recipe gets better with time.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Private to You</h3>
+          <p>Your cookbook is protected by secure login and cookie-based sessions. Only you can view or edit your recipes.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Recipe Journal. Built with HTML, CSS, JavaScript, Node.js &amp; PostgreSQL.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script>
+    // Update navbar if the user is already logged in
+    document.addEventListener('DOMContentLoaded', async () => {
+      await updateNavbar();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Recipe — Recipe Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="/dashboard.html" class="brand">Recipe <span>Journal</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/dashboard.html" class="btn btn-ghost">&larr; Back to Cookbook</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <section class="form-shell">
+      <h1 id="form-heading">Add a New Recipe</h1>
+      <p class="subtitle">Fill in the details below to save this dish to your journal.</p>
+
+      <div id="form-error" class="alert alert-error hidden" role="alert"></div>
+
+      <form id="recipe-form" novalidate>
+        <div class="form-group">
+          <label for="title">Recipe title *</label>
+          <input type="text" id="title" name="title" placeholder="e.g., Grandma's Chicken Soup" required maxlength="150" />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Short description</label>
+          <textarea id="description" name="description" rows="2" placeholder="A brief note about what makes this dish special..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Category *</label>
+            <select id="category" name="category" required>
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner" selected>Dinner</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Dessert">Dessert</option>
+              <option value="Drinks">Drinks</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="difficulty">Difficulty *</label>
+            <select id="difficulty" name="difficulty" required>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prep_time">Prep time (minutes)</label>
+            <input type="number" id="prep_time" name="prep_time" min="0" value="15" />
+          </div>
+
+          <div class="form-group">
+            <label for="cook_time">Cook time (minutes)</label>
+            <input type="number" id="cook_time" name="cook_time" min="0" value="20" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="image_url">Photo URL (optional)</label>
+          <input type="url" id="image_url" name="image_url" placeholder="https://..." />
+        </div>
+
+        <!-- Dynamic ingredient rows managed by js/recipeForm.js -->
+        <fieldset class="form-group ingredients-fieldset">
+          <legend>Ingredients</legend>
+          <div id="ingredients-list" class="ingredients-list"></div>
+          <button type="button" id="add-ingredient-btn" class="btn btn-outline btn-sm">
+            + Add Ingredient
+          </button>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="instructions">Instructions * (one step per line)</label>
+          <textarea
+            id="instructions"
+            name="instructions"
+            rows="6"
+            required
+            placeholder="Preheat the oven to 180°C.&#10;Mix the dry ingredients in a bowl.&#10;Bake for 25 minutes until golden."
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="journal_notes">Personal journal notes</label>
+          <textarea
+            id="journal_notes"
+            name="journal_notes"
+            rows="3"
+            placeholder="Tweaks, serving ideas, or memories about this recipe..."
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="save-btn" class="btn btn-primary btn-lg">Save Recipe</button>
+          <a href="/dashboard.html" class="btn btn-ghost">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Recipe Journal.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/recipeForm.js"></script>
+</body>
+</html>

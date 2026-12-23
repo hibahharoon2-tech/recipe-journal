@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — Recipe Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="/" class="brand">Recipe <span>Journal</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/register.html" class="btn btn-primary">Create account</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-page container">
+    <section class="auth-card" aria-labelledby="login-title">
+      <h1 id="login-title">Welcome back</h1>
+      <p class="auth-subtitle">Log in to open your personal cookbook.</p>
+
+      <div id="form-error" class="alert alert-error hidden" role="alert"></div>
+
+      <!-- Accessible, labeled form with native HTML5 validation -->
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+              minlength="6"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              &#128065;
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submit-btn">
+          Log in
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        New here? <a href="/register.html">Create an account</a>
+      </p>
+      <p class="demo-hint">
+        Demo account: <strong>demo@recipejournal.com</strong> / <strong>password123</strong>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Recipe Journal.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
