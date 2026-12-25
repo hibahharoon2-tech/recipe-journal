@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const session = require('express-session');
+const pgSession = require('connect-pg-simple')(session);
 const cors = require('cors');
 const db = require('./db');
 const authRoutes = require('./routes/authRoutes');
@@ -12,7 +13,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
 
-// Render sits behind a reverse proxy. Telling Express to trust the first proxy
+// Vercel sits behind a reverse proxy. Telling Express to trust the first proxy
 // allows secure cookies to work properly over HTTPS in production.
 app.set('trust proxy', 1);
 
@@ -30,12 +31,13 @@ app.use(express.json());
 // Serve static front-end files from the public/ folder
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Why sessions instead of JWT?
-// - Sessions can be instantly revoked on the server when a user logs out.
-// - The session ID lives in an httpOnly cookie, so JavaScript can't read or steal it (protects against XSS).
-// - For a single-server university web app, cookie-based sessions are simpler and safer to manage.
+// Store sessions in PostgreSQL (Neon) so they persist across Vercel serverless instances
 app.use(
   session({
+    store: new pgSession({
+      pool: db.pool || db,
+      createTableIfMissing: true,
+    }),
     secret: process.env.SESSION_SECRET || 'dev_fallback_secret_change_me',
     resave: false,
     saveUninitialized: false,
