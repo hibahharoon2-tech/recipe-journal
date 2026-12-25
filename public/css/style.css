@@ -979,8 +979,12 @@ textarea:focus {
   color: var(--text-muted);
 }
 
-.recipe-detail-media img {
-    height: 220px;
-    max-width: 480px;
-    margin: 0 auto;
-  }
+/* Optional hero / standalone image helpers (keep Section 9 .recipe-detail-media img as the detail rule) */
+.recipe-hero img,
+.recipe-image {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius-md);
+}
